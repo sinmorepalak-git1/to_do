@@ -48,13 +48,28 @@ document.addEventListener('DOMContentLoaded', () => {
         checkbox.checked = task.completed;
         checkbox.setAttribute('aria-label', `Mark task "${task.text}" as ${task.completed ? 'incomplete' : 'complete'}`);
 
+        // Container for text and date
+        const textContainer = document.createElement('div');
+        textContainer.className = 'task-text-container';
+
         // Task Text
         const span = document.createElement('span');
         span.className = 'task-text';
         span.textContent = task.text;
 
+        // Task Date
+        const dateSpan = document.createElement('span');
+        dateSpan.className = 'task-date';
+        
+        // Format date or use fallback for legacy tasks
+        const dateStr = task.createdAt || new Date().toLocaleString();
+        dateSpan.textContent = dateStr;
+
+        textContainer.appendChild(span);
+        textContainer.appendChild(dateSpan);
+
         leftDiv.appendChild(checkbox);
-        leftDiv.appendChild(span);
+        leftDiv.appendChild(textContainer);
 
         // Delete Button
         const deleteBtn = document.createElement('button');
@@ -102,7 +117,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const newTask = {
             id: Date.now().toString(),
             text: text,
-            completed: false
+            completed: false,
+            createdAt: new Date().toLocaleString()
         };
 
         tasks.push(newTask);

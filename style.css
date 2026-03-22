@@ -246,11 +246,22 @@ header h1 {
     transform: scale(1.1);
 }
 
+.task-text-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
 .task-text {
     font-size: 1.1rem;
     word-break: break-word;
     transition: color 0.3s ease, text-decoration-color 0.3s ease;
     color: var(--text-color);
+}
+
+.task-date {
+    font-size: 0.8rem;
+    color: var(--completed-text);
 }
 
 .task-item.completed .task-text {
